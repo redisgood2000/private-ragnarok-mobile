@@ -12,7 +12,7 @@ ARagnarokCharacter::ARagnarokCharacter()
  bUseControllerRotationPitch=false; bUseControllerRotationRoll=false; bUseControllerRotationYaw=false;
  UCharacterMovementComponent* Movement=GetCharacterMovement();
  Movement->bOrientRotationToMovement=true; Movement->RotationRate=FRotator(0.0f,540.0f,0.0f); Movement->MaxWalkSpeed=450.0f; Movement->BrakingDecelerationWalking=1800.0f;
- CameraBoom=CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom")); CameraBoom->SetupAttachment(RootComponent); CameraBoom->TargetArmLength=900.0f; CameraBoom->SetRelativeRotation(FRotator(-55.0f,45.0f,0.0f)); CameraBoom->bUsePawnControlRotation=false; CameraBoom->bDoCollisionTest=true;
+ CameraBoom=CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom")); CameraBoom->SetupAttachment(RootComponent); CameraBoom->SetUsingAbsoluteRotation(true); CameraBoom->TargetArmLength=900.0f; CameraBoom->SetRelativeRotation(FRotator(-55.0f,45.0f,0.0f)); CameraBoom->bUsePawnControlRotation=false; CameraBoom->bDoCollisionTest=true;
  FollowCamera=CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera")); FollowCamera->SetupAttachment(CameraBoom,USpringArmComponent::SocketName); FollowCamera->bUsePawnControlRotation=false;
 }
 void ARagnarokCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
