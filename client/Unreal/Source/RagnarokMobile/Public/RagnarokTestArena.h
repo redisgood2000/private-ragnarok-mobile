@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "RagnarokTestArena.generated.h"
+class USceneComponent;
 class UStaticMesh;
 class UStaticMeshComponent;
 UCLASS()
