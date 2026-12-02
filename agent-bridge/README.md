@@ -41,7 +41,7 @@ Bridge: `http://127.0.0.1:8787`; OpenAPI docs: `http://127.0.0.1:8787/docs`.
 Use a dedicated Railway project, not the existing Ragnarok Online / FluxCP project and not the game API's production resources.
 
 - Repository: `redisgood2000/private-ragnarok-mobile`
-- Branch: `feature/openhands-agent-bridge`
+- Branch: `feature/unreal-5.6-cpp-foundation`
 - Root directory: `/agent-server`
 - Dockerfile: `Dockerfile`
 - Healthcheck: `/health`
