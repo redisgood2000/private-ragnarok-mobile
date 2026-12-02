@@ -62,7 +62,7 @@ The Ubuntu source-audit job runs on branch pushes and pull requests; it validate
 
 ## OpenHands autonomous agent
 
-A separate OpenHands bridge/Agent Server scaffold exists in draft PR #1: https://github.com/redisgood2000/private-ragnarok-mobile/pull/1. It is not merged, deployed, or connected to a live model provider. The task brief for this Unreal milestone is `openhands/UNREAL56_AGENT_TASK.md`.
+The OpenHands FastAPI bridge, dedicated Agent Server container, Docker Compose setup, smoke tests, and CI workflow are included in this branch under `agent-bridge/` and `agent-server/`. The task brief for this Unreal milestone is `openhands/UNREAL56_AGENT_TASK.md`. The earlier draft PR #1 remains open as the original integration proposal: https://github.com/redisgood2000/private-ragnarok-mobile/pull/1. The stack is source-integrated but **not deployed or connected to a live model provider**.
 
 The agent is restricted to a disposable local branch and reviewable patch. It must not push, merge, deploy, access production credentials, or modify the Unity/backend systems. Human review remains mandatory. Do not claim autonomous execution until the bridge, Agent Server, workspace, and model provider have all been configured and health-checked.
 
