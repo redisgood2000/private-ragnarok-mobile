@@ -1,6 +1,16 @@
 name: Unreal Engine 5.6 C++ Build
 
 on:
+  push:
+    branches: [ feature/unreal-5.6-cpp-foundation ]
+    paths:
+      - 'client/Unreal/**'
+      - '.github/workflows/unreal-5.6-build.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'client/Unreal/**'
+      - '.github/workflows/unreal-5.6-build.yml'
   workflow_dispatch:
 
 permissions:
@@ -11,9 +21,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+      - name: Validate Unreal project descriptor and source wiring
+        run: python3 client/Unreal/Tests/validate_project.py
+
   editor-build:
-    # Requires a repository-owned Windows runner with Unreal Engine 5.6 installed.
-    # Register a custom runner label: UnrealEngine-5.6.
+    # Only runs on manual dispatch. Requires a repository-owned Windows runner
+    # with Unreal Engine 5.6 installed and the custom label UnrealEngine-5.6.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: [self-hosted, Windows, X64, UnrealEngine-5.6]
     timeout-minutes: 90
     steps:
