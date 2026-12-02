@@ -1,0 +1,36 @@
+services:
+  openhands-agent:
+    build:
+      context: ./agent-server
+    container_name: ragnarok-mobile-openhands-agent
+    environment:
+      PORT: "8000"
+      OH_SESSION_API_KEYS_0: ${OPENHANDS_SESSION_API_KEY:?Set OPENHANDS_SESSION_API_KEY}
+      OH_SECRET_KEY: ${OH_SECRET_KEY:?Set OH_SECRET_KEY}
+    volumes:
+      - openhands-data:/data
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  ragnarok-agent-bridge:
+    build:
+      context: ./agent-bridge
+    container_name: ragnarok-mobile-agent-bridge
+    environment:
+      BRIDGE_API_KEY: ${BRIDGE_API_KEY:?Set BRIDGE_API_KEY}
+      OPENHANDS_BASE_URL: http://openhands-agent:8000
+      OPENHANDS_SESSION_API_KEY: ${OPENHANDS_SESSION_API_KEY:?Set OPENHANDS_SESSION_API_KEY}
+      OPENHANDS_WORKING_DIR: workspace/project
+      LLM_MODEL: ${LLM_MODEL:-openai/gpt-4.1}
+      LLM_API_KEY: ${LLM_API_KEY:?Set LLM_API_KEY}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      PORT: "8787"
+    ports:
+      - "127.0.0.1:8787:8787"
+    depends_on:
+      - openhands-agent
+    restart: unless-stopped
+
+volumes:
+  openhands-data:
