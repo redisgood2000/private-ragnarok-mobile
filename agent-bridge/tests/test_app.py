@@ -24,3 +24,25 @@ def test_agent_routes_require_bridge_key():
 def test_invalid_bridge_key_is_rejected():
     response = client.get("/api/agent/health", headers={"X-Bridge-Key": "wrong"})
     assert response.status_code == 401
+
+
+def test_task_requires_model_provider_configuration(monkeypatch):
+    from app.main import settings
+
+    monkeypatch.setattr(settings, "llm_api_key", None)
+    response = client.post(
+        "/api/tasks",
+        headers={"X-Bridge-Key": "test-bridge-key"},
+        json={"task": "Inspect the Unreal C++ foundation and report risks."},
+    )
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Agent model provider is not configured"
+
+
+def test_task_rejects_too_short_prompt():
+    response = client.post(
+        "/api/tasks",
+        headers={"X-Bridge-Key": "test-bridge-key"},
+        json={"task": "short"},
+    )
+    assert response.status_code == 422
