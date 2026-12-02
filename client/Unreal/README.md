@@ -49,7 +49,8 @@ The arena actor uses Unreal's built-in Engine BasicShapes cube mesh as a graybox
 
 ## Build verification
 
-Workflow: `.github/workflows/unreal-5.6-build.yml`
+Workflow: `.github/workflows/unreal-5.6-build.yml`  
+Source validator: `Tests/validate_project.py`
 
 The workflow is manually dispatched and requires a repository-owned Windows self-hosted runner with:
 - Unreal Engine 5.6 installed
@@ -57,7 +58,7 @@ The workflow is manually dispatched and requires a repository-owned Windows self
 - Runner labels `self-hosted`, `Windows`, `X64`, and `UnrealEngine-5.6`
 - Machine environment variable `UE_ROOT` pointing to the UE 5.6 installation
 
-This workflow builds the Win64 Editor target only. It does not package Android. No self-hosted runner or Unreal installation was available during this source-only operation, so the project remains **not build-verified** until that workflow succeeds.
+The Ubuntu source-audit job runs on branch pushes and pull requests; it validates the project descriptor, required source files, game-mode wiring, joystick mappings, and arena source. The manually dispatched Windows job builds the Win64 Editor target only; it does not package Android. No self-hosted runner or Unreal installation was available during this source-only operation, so the project remains **not build-verified** until the Windows job succeeds.
 
 ## OpenHands autonomous agent
 
