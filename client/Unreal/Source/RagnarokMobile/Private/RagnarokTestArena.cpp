@@ -1,6 +1,7 @@
 #include "RagnarokTestArena.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "UObject/ConstructorHelpers.h"
 ARagnarokTestArena::ARagnarokTestArena()
 {
