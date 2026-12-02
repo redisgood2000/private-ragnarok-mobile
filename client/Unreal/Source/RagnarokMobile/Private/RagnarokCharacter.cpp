@@ -23,13 +23,13 @@ void ARagnarokCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 }
 void ARagnarokCharacter::MoveForward(float Value)
 {
- if(!Controller || FMath::IsNearlyZero(Value)) return;
- const FRotator Yaw(0.0f,Controller->GetControlRotation().Yaw,0.0f);
- AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::X),Value);
+ if(!CameraBoom || FMath::IsNearlyZero(Value)) return;
+ const FRotator CameraYaw(0.0f,CameraBoom->GetComponentRotation().Yaw,0.0f);
+ AddMovementInput(FRotationMatrix(CameraYaw).GetUnitAxis(EAxis::X),Value);
 }
 void ARagnarokCharacter::MoveRight(float Value)
 {
- if(!Controller || FMath::IsNearlyZero(Value)) return;
- const FRotator Yaw(0.0f,Controller->GetControlRotation().Yaw,0.0f);
- AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::Y),Value);
+ if(!CameraBoom || FMath::IsNearlyZero(Value)) return;
+ const FRotator CameraYaw(0.0f,CameraBoom->GetComponentRotation().Yaw,0.0f);
+ AddMovementInput(FRotationMatrix(CameraYaw).GetUnitAxis(EAxis::Y),Value);
 }
