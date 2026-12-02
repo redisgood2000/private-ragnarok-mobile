@@ -3,6 +3,7 @@
 #include "GameFramework/Character.h"
 #include "RagnarokCharacter.generated.h"
 class UCameraComponent;
+class UInputComponent;
 class USpringArmComponent;
 UCLASS()
 class RAGNAROKMOBILE_API ARagnarokCharacter : public ACharacter
