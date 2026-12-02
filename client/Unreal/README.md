@@ -7,11 +7,12 @@ This is a parallel C++ client foundation. The Unity project remains the behavior
 - Unreal Engine association set to 5.6
 - Game and editor C++ targets
 - Runtime module with minimal dependencies
-- Character class with a spring-arm isometric follow camera
-- Configurable MoveForward and MoveRight axis movement
+- Character class with a world-fixed isometric spring-arm camera
+- Camera-relative movement shared by keyboard and gamepad/virtual-joystick axes
 - Game mode selecting the C++ character as its default pawn
-- Basic keyboard axis mappings for early desktop smoke testing
+- Android left virtual joystick defaults with an 0.18 axis dead zone
 - C++ graybox arena actor with a large floor, boundary walls, and scale landmarks
+- Manual GitHub Actions editor-build workflow for a repository-owned UE 5.6 Windows runner
 
 ## Create the first test map
 
@@ -26,17 +27,43 @@ The repository contains the C++ arena actor, not a binary .umap asset. Unreal ma
 7. Add a Directional Light and Sky Light for visibility.
 8. In World Settings, set GameMode Override to RagnarokGameMode.
 9. Save the level and set it as the Editor Startup Map and Game Default Map in Project Settings > Maps & Modes.
-10. Press Play. Use WASD; the camera should follow from the elevated isometric angle.
+10. Press Play. Use WASD on desktop or the left virtual joystick on a touch device.
 
 The arena actor uses Unreal's built-in Engine BasicShapes cube mesh as a graybox placeholder. Replace it only after movement, collision, camera framing, and scale have been validated.
+
+## Mobile input
+
+- `DefaultInput.ini` maps WASD and `Gamepad_LeftX/Gamepad_LeftY` to the same `MoveRight/MoveForward` axis handlers.
+- The default touch interface is Unreal's built-in `LeftVirtualJoystickOnly`; the second virtual stick is intentionally omitted because camera rotation is fixed for this milestone.
+- Touch interface visibility is forced on to support desktop PIE testing as well as touch devices. Set `bAlwaysShowTouchInterface=False` for a production desktop build if desired.
+- The 0.18 gamepad axis dead zone is a starting point and must be tuned on physical Android hardware.
+- No custom UMG joystick has been added. The built-in virtual joystick is the lowest-risk first input path.
 
 ## Source audit notes
 
 - Current C++ module dependencies cover Core, CoreUObject, Engine, and InputCore used by the classes.
-- The character uses legacy axis bindings configured in DefaultInput.ini for a simple first smoke test. Enhanced Input and touch controls are deliberately deferred.
-- The camera is fixed relative to the character; movement direction is based on controller yaw. Configure the PlayerController yaw to match the desired camera heading or revise the movement basis in a separately tested pass.
+- The character uses legacy axis bindings for a minimal smoke test. Enhanced Input and custom UMG touch controls are deliberately deferred.
+- The spring arm uses absolute rotation so character facing changes do not rotate the isometric camera. Movement reads the spring arm's world yaw.
 - Character speed and arena dimensions are provisional tuning values, not verified parity with the Unity prototype.
 - A real .umap cannot be authored safely as plain text; the editor steps above create the binary level asset.
+
+## Build verification
+
+Workflow: `.github/workflows/unreal-5.6-build.yml`
+
+The workflow is manually dispatched and requires a repository-owned Windows self-hosted runner with:
+- Unreal Engine 5.6 installed
+- Visual Studio 2022 C++ workload and Windows SDK
+- Runner labels `self-hosted`, `Windows`, `X64`, and `UnrealEngine-5.6`
+- Machine environment variable `UE_ROOT` pointing to the UE 5.6 installation
+
+This workflow builds the Win64 Editor target only. It does not package Android. No self-hosted runner or Unreal installation was available during this source-only operation, so the project remains **not build-verified** until that workflow succeeds.
+
+## OpenHands autonomous agent
+
+A separate OpenHands bridge/Agent Server scaffold exists in draft PR #1: https://github.com/redisgood2000/private-ragnarok-mobile/pull/1. It is not merged, deployed, or connected to a live model provider. The task brief for this Unreal milestone is `openhands/UNREAL56_AGENT_TASK.md`.
+
+The agent is restricted to a disposable local branch and reviewable patch. It must not push, merge, deploy, access production credentials, or modify the Unity/backend systems. Human review remains mandatory. Do not claim autonomous execution until the bridge, Agent Server, workspace, and model provider have all been configured and health-checked.
 
 ## Migration rules
 
@@ -44,7 +71,3 @@ The arena actor uses Unreal's built-in Engine BasicShapes cube mesh as a graybox
 - Keep the existing ASP.NET Core 8 + PostgreSQL backend and API/SignalR contract stable during the first client milestone.
 - Never commit secrets, signing keys, database credentials, or private production endpoints.
 - Do not redistribute proprietary Ragnarok assets without the required rights; use original or properly licensed art.
-
-## Build verification status
-
-**Not build-verified.** No Unreal Engine 5.6 installation or C++ toolchain is available in this repository operation. A successful editor compile and Play-in-Editor smoke test are still required. No Android SDK/NDK packaging profile, map binary, imported art, animation, touch UI, SignalR transport, authentication UI, or backend integration is included yet.
