@@ -6,12 +6,12 @@ Work only on the Unreal client in `client/Unreal` on branch `feature/unreal-5.6-
 
 ## Agent permissions and boundaries
 
-- Use a disposable local workspace and a new local working branch based on `feature/unreal-5.6-cpp-foundation`.
+- Use the disposable OpenHands workspace seeded from `feature/unreal-5.6-cpp-foundation`; the Agent Server entrypoint creates local branch `agent/openhands-validation` for all agent edits.
 - Do not modify `main`, the Unity client, ASP.NET Core backend, database schema, or production infrastructure.
 - Do not push, merge, deploy, publish APKs, or change GitHub branch protections.
 - Do not request, read, print, or persist production secrets, JWT keys, database credentials, Firebase service-account files, Android signing keys, or proprietary Ragnarok GRF files.
 - Do not add paid services or new external runtime dependencies without human approval.
-- Keep all changes reviewable as a patch or draft pull request; human approval is required before integration.
+- Keep all changes reviewable as a patch or report in the disposable workspace; the agent has no GitHub write token and must not push. Human approval is required before any integration.
 
 ## Required work
 
