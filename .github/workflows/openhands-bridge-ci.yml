@@ -2,7 +2,7 @@ name: OpenHands Bridge CI
 
 on:
   push:
-    branches: [ feature/openhands-agent-bridge ]
+    branches: [ feature/unreal-5.6-cpp-foundation ]
     paths:
       - 'agent-bridge/**'
       - '.github/workflows/openhands-bridge-ci.yml'
