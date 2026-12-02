@@ -35,7 +35,7 @@ The arena actor uses Unreal's built-in Engine BasicShapes cube mesh as a graybox
 
 - `DefaultInput.ini` maps WASD and `Gamepad_LeftX/Gamepad_LeftY` to the same `MoveRight/MoveForward` axis handlers.
 - The default touch interface is Unreal's built-in `LeftVirtualJoystickOnly`; the second virtual stick is intentionally omitted because camera rotation is fixed for this milestone.
-- Touch interface visibility is forced on to support desktop PIE testing as well as touch devices. Set `bAlwaysShowTouchInterface=False` for a production desktop build if desired.
+- Touch interface is configured to appear on touch-capable platforms without forcing it on desktop. Use `-faketouches` for desktop PIE touch testing, or temporarily set `bAlwaysShowTouchInterface=True` while debugging.
 - The 0.18 gamepad axis dead zone is a starting point and must be tuned on physical Android hardware.
 - No custom UMG joystick has been added. The built-in virtual joystick is the lowest-risk first input path.
 
