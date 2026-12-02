@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.6",
+  "Category": "Games",
+  "Description": "Unreal Engine 5.6 C++ migration foundation for Private Ragnarok Mobile.",
+  "Modules": [
+    {
+      "Name": "RagnarokMobile",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
