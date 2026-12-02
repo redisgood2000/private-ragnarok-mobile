@@ -50,7 +50,8 @@ The arena actor uses Unreal's built-in Engine BasicShapes cube mesh as a graybox
 ## Build verification
 
 Workflow: `.github/workflows/unreal-5.6-build.yml`  
-Source validator: `Tests/validate_project.py`
+Source validator: `Tests/validate_project.py`  
+Local Windows build script: `Tests/Build-Unreal56.ps1`
 
 The workflow is manually dispatched and requires a repository-owned Windows self-hosted runner with:
 - Unreal Engine 5.6 installed
