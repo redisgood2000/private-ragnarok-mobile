@@ -5,6 +5,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Math/RotationMatrix.h"
 ARagnarokCharacter::ARagnarokCharacter()
 {
  PrimaryActorTick.bCanEverTick=false;
