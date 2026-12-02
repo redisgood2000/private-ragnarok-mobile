@@ -1,0 +1,57 @@
+name: Unreal Engine 5.6 C++ Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unreal56-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  editor-build:
+    # Requires a repository-owned Windows runner with Unreal Engine 5.6 installed.
+    # Register a custom runner label: UnrealEngine-5.6.
+    runs-on: [self-hosted, Windows, X64, UnrealEngine-5.6]
+    timeout-minutes: 90
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Validate Unreal installation
+        shell: pwsh
+        run: |
+          if (-not $env:UE_ROOT) {
+            throw "Set UE_ROOT on the self-hosted runner, e.g. C:\Program Files\Epic Games\UE_5.6"
+          }
+          $build = Join-Path $env:UE_ROOT "Engine\Build\BatchFiles\Build.bat"
+          if (-not (Test-Path $build)) {
+            throw "Unreal Build.bat not found at $build"
+          }
+          $project = Join-Path $env:GITHUB_WORKSPACE "client\Unreal\RagnarokMobile.uproject"
+          if (-not (Test-Path $project)) {
+            throw "Unreal project descriptor not found: $project"
+          }
+          "UE_BUILD_SCRIPT=$build" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "UE_PROJECT=$project" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Build Unreal Editor target
+        shell: pwsh
+        run: |
+          & $env:UE_BUILD_SCRIPT RagnarokMobileEditor Win64 Development "-Project=$env:UE_PROJECT" -WaitMutex -NoHotReloadFromIDE
+          if ($LASTEXITCODE -ne 0) {
+            throw "Unreal Editor target build failed with exit code $LASTEXITCODE"
+          }
+
+      - name: Report build output
+        if: always()
+        shell: pwsh
+        run: |
+          $binary = Join-Path $env:GITHUB_WORKSPACE "client\Unreal\Binaries\Win64\UnrealEditor-RagnarokMobile.dll"
+          if (Test-Path $binary) {
+            Write-Host "Editor module produced: $binary"
+          } else {
+            Write-Host "Editor module was not produced."
+          }
