@@ -54,8 +54,8 @@ for key in ("Gamepad_LeftX", "Gamepad_LeftY"):
     require(f'Key={key}' in input_config, f"Missing mobile joystick mapping for {key}")
 require("DefaultTouchInterface=" in input_config and "LeftVirtualJoystickOnly" in input_config,
         "Left-only mobile virtual joystick is not configured")
-require("bAlwaysShowTouchInterface=True" in input_config,
-        "Touch interface visibility setting is missing")
+require("bAlwaysShowTouchInterface=False" in input_config,
+        "Touch interface should be platform-detected by default")
 require("SetUsingAbsoluteRotation(true)" in character_source,
         "Isometric camera is not configured for absolute world rotation")
 require("CameraBoom->GetComponentRotation()" in character_source,
