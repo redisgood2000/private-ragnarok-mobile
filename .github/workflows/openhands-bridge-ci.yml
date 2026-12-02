@@ -5,11 +5,15 @@ on:
     branches: [ feature/unreal-5.6-cpp-foundation ]
     paths:
       - 'agent-bridge/**'
+      - 'agent-server/**'
+      - 'docker-compose.agent.yml'
       - '.github/workflows/openhands-bridge-ci.yml'
   pull_request:
     branches: [ main ]
     paths:
       - 'agent-bridge/**'
+      - 'agent-server/**'
+      - 'docker-compose.agent.yml'
       - '.github/workflows/openhands-bridge-ci.yml'
 
 permissions:
@@ -34,3 +38,10 @@ jobs:
       - name: Run bridge smoke tests
         working-directory: agent-bridge
         run: PYTHONPATH=. python -m pytest -q
+      - name: Validate Docker Compose configuration
+        env:
+          OPENHANDS_SESSION_API_KEY: ci-session-key
+          OH_SECRET_KEY: ci-openhands-secret
+          BRIDGE_API_KEY: ci-bridge-key
+          LLM_API_KEY: ci-llm-key
+        run: docker compose -f docker-compose.agent.yml config --quiet
