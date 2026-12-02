@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import hmac
+from copy import deepcopy
 from datetime import datetime, timezone
 from threading import Lock
 from typing import Any
@@ -35,6 +36,7 @@ app = FastAPI(
 
 TASKS: dict[str, dict[str, Any]] = {}
 TASKS_LOCK = Lock()
+MAX_TASK_RECORDS = 100
 
 
 class TaskRequest(BaseModel):
@@ -200,10 +202,23 @@ async def send_event(conversation_id: str, request: Request) -> Response:
 
 @app.post("/api/tasks", dependencies=[Depends(require_bridge_key)])
 async def start_task(payload: TaskRequest) -> dict[str, str]:
+    if not settings.llm_api_key:
+        raise HTTPException(status_code=503, detail="Agent model provider is not configured")
+
     task_id = str(uuid4())
     with TASKS_LOCK:
         if any(item["status"] in {"queued", "running"} for item in TASKS.values()):
             raise HTTPException(status_code=409, detail="An agent task is already running")
+
+        while len(TASKS) >= MAX_TASK_RECORDS:
+            oldest_finished = next(
+                (key for key, item in TASKS.items() if item["status"] not in {"queued", "running"}),
+                None,
+            )
+            if oldest_finished is None:
+                break
+            del TASKS[oldest_finished]
+
         TASKS[task_id] = {
             "task_id": task_id,
             "task": payload.task,
@@ -221,4 +236,4 @@ async def get_task(task_id: str) -> dict[str, Any]:
         record = TASKS.get(task_id)
         if record is None:
             raise HTTPException(status_code=404, detail="Task not found")
-        return dict(record)
+        return deepcopy(record)
